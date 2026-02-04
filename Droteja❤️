@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doroteja ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: red;
+    }
+
+    h1 {
+        font-size: 1.8em;
+        z-index: 2;
+        padding: 20px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+        z-index: 2;
+    }
+
+    button {
+        font-size: 1.2em;
+        padding: 12px 25px;
+        margin: 10px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+    }
+
+    #yes {
+        background-color: red;
+        color: white;
+    }
+
+    #no {
+        background-color: gray;
+        color: white;
+        position: absolute;
+        pointer-events: none;
+        animation: fly 4s linear infinite;
+    }
+
+    @keyframes fly {
+        0% { top: 80%; left: 10%; }
+        25% { top: 20%; left: 70%; }
+        50% { top: 60%; left: 40%; }
+        75% { top: 10%; left: 20%; }
+        100% { top: 80%; left: 10%; }
+    }
+
+    .result {
+        display: none;
+        z-index: 2;
+    }
+
+    .result h2 {
+        color: red;
+    }
+
+    .hearts span {
+        position: absolute;
+        font-size: 24px;
+        animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div id="content">
+    <h1>Doroteja da li me voliš?</h1>
+
+    <div class="buttons">
+        <button id="yes">DA</button>
+        <button id="no">NE</button>
+    </div>
+</div>
+
+<div class="result" id="result">
+    <h2>TAKO SAM I MISLIO 😁</h2>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="250" alt="Zaljubljeni Minion">
+</div>
+
+<script>
+    const yesBtn = document.getElementById("yes");
+    const content = document.getElementById("content");
+    const result = document.getElementById("result");
+
+    yesBtn.addEventListener("click", () => {
+        content.style.display = "none";
+        result.style.display = "block";
+    });
+
+    // Srca u pozadini
+    const heartsContainer = document.querySelector(".hearts");
+
+    function createHeart() {
+        const heart = document.createElement("span");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
